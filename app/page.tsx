@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef, useCallback, Suspense } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams, useRouter } from "next/navigation";
 import type { HMSPrebuiltRefType } from "@100mslive/roomkit-react";
@@ -32,7 +32,7 @@ const HMSPrebuilt = dynamic(
   }
 );
 
-export default function MeetingPage() {
+function MeetingPageContent() {
   const [roomCode, setRoomCode] = useState<string | null>(null);
   const [isJoined, setIsJoined] = useState(false);
   const [shareableLink, setShareableLink] = useState<string | null>(null);
@@ -423,5 +423,22 @@ export default function MeetingPage() {
         />
       )}
     </>
+  );
+}
+
+export default function MeetingPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center h-screen bg-gray-50">
+          <div className="text-center space-y-4">
+            <div className="text-lg font-semibold text-gray-700">Loading...</div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+          </div>
+        </div>
+      }
+    >
+      <MeetingPageContent />
+    </Suspense>
   );
 }
